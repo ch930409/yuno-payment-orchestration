@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: yuno
+  datasource:
+    url: jdbc:postgresql://localhost:5432/yuno_payement
+    username: postgres
+    password: root
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 2000ms
+    jedis:
+      pool:
+        max-active: 8
+        max-idle: 8
+        min-idle: 0
+
+server:
+  port: 8080
+
+payment:
+  retry:
+    max-attempts: 3
+    initial-delay: 1000
+    max-delay: 5000
+    multiplier: 2
+  routing:
+    card-provider: PROVIDER_A
+    upi-provider: PROVIDER_B
